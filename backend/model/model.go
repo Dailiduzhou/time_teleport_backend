@@ -10,6 +10,13 @@ type GameStat struct {
 	TotalNum     int  `json:"total_num"`
 }
 
+type GameStatReq struct {
+	LevelID   int `json:"level_id" binding:"required"`
+	TimeMs    int `json:"time_ms" binding:"required"`
+	Collected int `json:"collected" binding:"required"`
+	Total     int `json:"total" binding:"required"`
+}
+
 func (g *GameStat) GetCollectionRate() string {
 	// 返回 "3/5" 格式
 	return fmt.Sprintf("%d/%d", g.CollectedNum, g.TotalNum)
